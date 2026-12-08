@@ -208,6 +208,7 @@ rust-lints-check:
 # warnings as errors, tests, cargo-deny), and that the committed .wasm is
 # the voice processors' current build
 native-check: rust-lints-check voice-wasm-check
+    python3 tools/check_ice_patch.py
     python3 tools/check_renderer.py
     cargo deny --manifest-path vendor/ex_ratatui/native/ex_ratatui/Cargo.toml --config clients/tui/native/deny.toml --log-level error check --warn unmaintained --hide-inclusion-graph
     python3 tools/voice-dsp/browser/check_vendor.py
