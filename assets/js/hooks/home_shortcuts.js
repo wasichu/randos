@@ -13,6 +13,7 @@ function rememberOpened() {
 
 const actions = {
   c: {key: 'c', selector: '#speaking-summary'},
+  h: {key: 'h', selector: '#hearing-summary'},
   a: {key: 'a', selector: '#conversation_adult_acknowledgment'},
   b: {key: 'b', selector: '#voice-settings-toggle'},
   f: {key: 'f', selector: '#find-rando-button'},
