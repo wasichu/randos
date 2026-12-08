@@ -88,7 +88,8 @@ SentencePiece/Protobuf runtime, so it is not introduced by this update.
 MetricX's five scores match exactly between controlled old/new runtimes.
 Both differ from stored scores by 0.02–0.06; the stored-score drift predates
 this change. COMET's five scores match stored values exactly. Stored shootout
-entries, picks and comparison thresholds remain unchanged. Both scorer runs
+entries, picks and comparison thresholds remain unchanged. The combined Ruff 0.17.6 tooling update changes no model package versions and
+also passes all 101 offline tests. Both scorer runs
 performed actual model inference; offline tests and tokenizer imports alone
 would have missed the incompatible generated schema.
 
