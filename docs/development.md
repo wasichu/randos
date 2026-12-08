@@ -175,6 +175,15 @@ to unlock its former transitive dependencies on every fetch; remove it with
 Smoke builds assets after the checked fetch instead of invoking `mix setup`,
 which would resolve dependencies again.
 
+Dependabot labeling runs trusted default-branch workflow code, verifies signed
+bot metadata and never checks out PR code. GitHub's public-repository event
+policy requires an explicit allowance for this `pull_request_target` workflow.
+The owner-approved repository policy is limited to
+`.github/workflows/dependabot-labels.yml`, that event, and the owner/Dependabot
+actors; it does not opt other workflows out of the default protection. This is
+a repository setting, not a YAML change. See the [GitHub policy guide](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target)
+and [v0.11.4 qualification](releases/v0.11.4-readiness.md).
+
 The shipping Signalsmith engine must pass the actual 48 kHz worklet stream
 test. WORLD is a lab comparison: its transport/PCM conformance uses a deliberately
 slowed fixture clock with the same samples, DSP settings, bridge, tail and

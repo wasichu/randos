@@ -1,5 +1,19 @@
 # randos — current architecture and roadmap
 
+Verified v0.11.4 maintenance-source qualification on 2026-12-08. The web adds
+**H** for hearing choices through the existing opt-in shortcut handler, with
+input-focus protection and laptop/mobile/RTL help coverage. Combined native
+updates retain the four-second ICE patch on published `is` 0.12.1; a new guard
+checks actual Cargo resolution. Native advisory fixes preserve the source-built
+renderer. Real UDP/TLS TURN, native/recovery/AEC, model/scorer comparisons,
+local precommit/browser/TUI smoke, package inventories and production-image
+masking/layout/owner-death checks pass on their recorded source. Controlled
+Python comparisons retain model snapshots and existing picks; no owned DSP or
+public protocol changes. See [v0.11.4 qualification](../releases/v0.11.4-readiness.md)
+for scope, source binding, CI/publication controls and the Linux Homebrew limit.
+README documents H; development records the narrowly approved GitHub label
+policy; self-hosting/privacy configuration stays unchanged.
+
 Verified the web hearing shortcut on 2026-12-08: **H** opens/closes “I want
 to hear” alongside **C** for speaking, through the existing opt-in shortcut
 handler and native disclosure. Focused inputs retain letter keys; hidden help
