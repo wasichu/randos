@@ -78,7 +78,7 @@ new session; it changes how you sound, but people may still recognize you.
 Press **?** or click **Keyboard shortcuts** below the homepage form to show
 the shortcut bar and activate
 **F** Find, **I** Invite, **P** microphone preview, and **M** mute during a call.
-**C** opens/closes “I will speak in.” **X** stops looking while you’re queued. **A** toggles the acknowledgment checkbox and **B** opens/closes Voice masking.
+**C** opens/closes “I will speak in” and **H** opens/closes “I want to hear.” **X** stops looking while you’re queued. **A** toggles the acknowledgment checkbox and **B** opens/closes Voice masking.
 During a call, **E** ends it and **N** moves on to the next rando (except invitation calls).
 **P** opens the voice panel if needed; with it open, **S** cycles Style and **T**
 cycles Tone. **O** opens About, **R** Server Status, and **L** the interface-language

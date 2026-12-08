@@ -1,5 +1,15 @@
 # randos — current architecture and roadmap
 
+Verified the web hearing shortcut on 2026-12-08: **H** opens/closes “I want
+to hear” alongside **C** for speaking, through the existing opt-in shortcut
+handler and native disclosure. Focused inputs retain letter keys; hidden help
+disables shortcuts. The help grid gives the longer Conversation group more
+width so the additional entry fits the existing laptop-height check. Local
+precommit and product browser smoke passed. Gettext extraction/merge introduces
+no messages or catalog changes: the existing hearing label is reused. README
+records H; development and self-hosting need no configuration/setup change.
+There is no protocol, call-policy, privacy or TUI change in this UI fix.
+
 Verified v0.11.3 publication, Homebrew upgrade and website deployment on
 2026-11-26. Tag `v0.11.3` points to `c6a82fa`; candidate CI and both native
 release builds passed. Published archive checksums/inventories, installed macOS

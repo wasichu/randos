@@ -1102,12 +1102,13 @@ defmodule RandosWeb.HomeComponents do
         aria-label={gettext("Keyboard shortcuts")}
         class="rounded-xl border border-stone-200 bg-stone-100 p-3 text-start text-stone-950"
       >
-        <div class="grid gap-3 sm:grid-cols-3">
+        <div class="grid gap-3 sm:grid-cols-[5fr_3fr_2fr]">
           <.shortcut_group
             title={gettext("Conversation")}
             entries={[
               {"a", "A", gettext("Acknowledge")},
               {"c", "C", gettext("I will speak in")},
+              {"h", "H", gettext("I want to hear")},
               {"f", "F", pgettext("button", "Find")},
               {"i", "I", pgettext("button", "Invite")},
               {"x", "X", pgettext("button", "Stop looking")},
