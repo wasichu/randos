@@ -190,7 +190,7 @@ Each one must be justified here (purpose, license, whether it pulls in C);
 | `cpal` 0.18 | Mic and speaker I/O | Apache-2.0 | Links the OS audio APIs (CoreAudio via `objc2`; ALSA via `alsa-sys` on Linux, which needs alsa-lib headers to build) |
 | `opus` 0.4 (+ `opusic-sys`) | Opus encode/decode, the codec browsers offer by default | MIT/Apache-2.0; libopus BSD-3-Clause | Yes: `opusic-sys` builds the reference libopus from bundled source and links it statically. Needs `cmake` at build time (pinned in `mise.toml`) |
 | `ringbuf` 0.6 | Lock-free SPSC rings between the real-time callbacks and the worker | MIT/Apache-2.0 | No |
-| `str0m` 0.25 (+ `str0m-proto`, `str0m-rust-crypto`, `is`) | WebRTC: ICE (`is`, **a patched copy in `vendor/is`**: a 4 s peer-request window instead of 15 s, so a dead path is noticed in ~4 s; `vendor/README.md`), DTLS, SRTP, RTP, SDP. Sans-IO (no threads, async, or callbacks), so the call is one plain loop we own. Built with `--no-default-features --features rust-crypto` | MIT/Apache-2.0 | **Yes, via AWS-LC** (corrected 2026-10-20): `rust-crypto` avoids OpenSSL, but `str0m-rust-crypto` turns on `dimpl`'s `rcgen` feature (DTLS certificate generation), which requires `aws-lc-rs`, so `aws-lc-sys` builds AWS-LC (C, with CMake) statically. Apache-2.0/ISC; passes `cargo deny`. Avoiding it needs an upstream change (rcgen on a RustCrypto backend) |
+| `str0m` 0.26 (+ `str0m-proto`, `str0m-rust-crypto`, `is`) | WebRTC: ICE (`is`, **a patched copy in `vendor/is`**: a 4 s peer-request window instead of 15 s, so a dead path is noticed in ~4 s; `vendor/README.md`), DTLS, SRTP, RTP, SDP. Sans-IO (no threads, async, or callbacks), so the call is one plain loop we own. Built with `--no-default-features --features rust-crypto` | MIT/Apache-2.0 | **Yes, via AWS-LC** (corrected 2026-10-20): `rust-crypto` avoids OpenSSL, but `str0m-rust-crypto` turns on `dimpl`'s `rcgen` feature (DTLS certificate generation), which requires `aws-lc-rs`, so `aws-lc-sys` builds AWS-LC (C, with CMake) statically. Apache-2.0/ISC; passes `cargo deny`. Avoiding it needs an upstream change (rcgen on a RustCrypto backend) |
 | `serde` 1, `serde_json` 1 | The Port's JSON messages (the TUI side already uses Jason) | MIT/Apache-2.0 | No |
 | `rubato` 5 | Sample-rate conversion between a device's rate (e.g. 44.1 kHz Bluetooth) and Opus's 48 kHz; pulls in `audioadapter`, `realfft`/`rustfft`, `windowfunctions` | MIT/Apache-2.0 (deps MIT, Apache, Zlib) | No |
 | `realfft` 3.5 | The audio meters' FFT (`src/spectrum.rs`); already in the tree through `rubato`, now used directly | MIT/Apache-2.0 | No |
@@ -210,6 +210,12 @@ The 2026-11 native update retains the patched 4 s ICE window on published
 AEC tests qualify echo suppression/voice retention, while fake-audio calls
 bypass AEC and do not establish physical-device quality. TURN 0.8 includes
 stream framing and parser fixes. No capture, Port or channel contract changes.
+
+The 2026-12 update rebases that same patch onto published `is` 0.12.1 for
+str0m 0.26, retaining its NAT-rebinding and invalid-peer-address fixes. The
+breaking color-space RTP extension change does not affect this audio-only
+helper. Native checks verify actual Cargo resolution so future updates cannot
+silently bypass the path patch. No call policy, capture or Port changes.
 
 ## Checks
 
