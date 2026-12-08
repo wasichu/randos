@@ -2,9 +2,7 @@ version = 1
 revision = 5
 requires-python = "==3.13.*"
 resolution-markers = [
-    "sys_platform == 'win32' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models'",
-    "sys_platform == 'emscripten' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models'",
-    "sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models'",
+    "extra != 'group-16-randos-translate-comet' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models'",
     "extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx' and extra != 'group-16-randos-translate-models'",
     "sys_platform == 'win32' and extra != 'group-16-randos-translate-mlx' and extra != 'group-16-randos-translate-models'",
     "sys_platform == 'emscripten' and extra != 'group-16-randos-translate-mlx' and extra != 'group-16-randos-translate-models'",
@@ -16,6 +14,9 @@ conflicts = [[
 ], [
     { package = "randos-translate", group = "comet" },
     { package = "randos-translate", group = "mlx" },
+], [
+    { package = "randos-translate", group = "comet" },
+    { package = "randos-translate", group = "models" },
 ]]
 
 [manifest]
@@ -201,7 +202,7 @@ name = "cuda-bindings"
 version = "13.4.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cuda-pathfinder", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "cuda-pathfinder", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet') or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a7/97/7d75105a92ee18b7764f5cf60672d6a966842348a2a049e663fe690902ff/cuda_bindings-13.4.4-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:0c3f4cc887eac0d5edb5d7396cc78b336bee151a97e2ba7acf59e8b9380132d0", size = 6316532, upload-time = "2026-10-14T12:35:30.291Z" },
@@ -228,40 +229,40 @@ wheels = [
 
 [package.optional-dependencies]
 cublas = [
-    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models')" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models')" },
 ]
 cudart = [
-    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models')" },
 ]
 cufft = [
-    { name = "nvidia-cufft", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "nvidia-cufft", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models')" },
 ]
 cufile = [
     { name = "nvidia-cufile", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
 ]
 cupti = [
-    { name = "nvidia-cuda-cupti", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "nvidia-cuda-cupti", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models')" },
 ]
 cusolver = [
-    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
-    { name = "nvidia-cusolver", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models')" },
+    { name = "nvidia-cusolver", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models')" },
+    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models')" },
 ]
 cusparse = [
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models')" },
 ]
 nvjitlink = [
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models')" },
 ]
 nvrtc = [
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models')" },
 ]
 nvtx = [
-    { name = "nvidia-nvtx", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "nvidia-nvtx", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform != 'linux' and sys_platform != 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'linux' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models')" },
 ]
 
 [[package]]
@@ -407,9 +408,10 @@ name = "huggingface-hub"
 version = "0.36.2"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "sys_platform == 'win32'",
-    "sys_platform == 'emscripten'",
-    "sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "extra != 'group-16-randos-translate-comet' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models'",
+    "sys_platform == 'win32' and extra != 'group-16-randos-translate-mlx' and extra != 'group-16-randos-translate-models'",
+    "sys_platform == 'emscripten' and extra != 'group-16-randos-translate-mlx' and extra != 'group-16-randos-translate-models'",
+    "sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-16-randos-translate-mlx' and extra != 'group-16-randos-translate-models'",
 ]
 dependencies = [
     { name = "filelock" },
@@ -620,9 +622,9 @@ dependencies = [
     { name = "jinja2" },
     { name = "mlx", marker = "sys_platform == 'darwin'" },
     { name = "numpy" },
-    { name = "protobuf" },
+    { name = "protobuf", version = "7.36.1", source = { registry = "https://pypi.org/simple" } },
     { name = "pyyaml" },
-    { name = "sentencepiece" },
+    { name = "sentencepiece", version = "0.2.3", source = { registry = "https://pypi.org/simple" } },
     { name = "transformers", version = "5.20.2", source = { registry = "https://pypi.org/simple" } },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/e1/46/eff1c17019b82912020d4d716527e6fcf4ac392b55cddef03eeb60566ab4/mlx_lm-0.32.2.tar.gz", hash = "sha256:1af8a92f6a141c3e2bf5b0369ac4464203a8e2189c47b9e40d3e921e5b3a1fe9", size = 449827, upload-time = "2026-10-16T02:49:34.781Z" }
@@ -701,7 +703,7 @@ name = "nvidia-cublas"
 version = "13.4.1.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cuda-nvrtc", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "nvidia-cuda-nvrtc", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet') or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d0/a0/5cd9d4b08a8320f7ca150ee0d66c97e98092922e338336cb4b62da7500c3/nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:4eb1472bf92b741e7cf24da7978dde251b58ddec2092d9f6a04f3623eb4e9a15", size = 513048232, upload-time = "2026-07-16T09:45:07.751Z" },
@@ -755,7 +757,7 @@ name = "nvidia-cudnn-cu13"
 version = "9.26.0.51"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "nvidia-cublas", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet') or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c5/1c/01e1dd3dec6ffe0baaff7e722b8946d867353d05a01301f128f1730fde0b/nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:8e5b4f5eccff721416f70ecf4353172fc4d5cdd8ca869fe6f983a4a5b0147b20", size = 595329497, upload-time = "2026-09-10T16:45:39.945Z" },
@@ -768,7 +770,7 @@ name = "nvidia-cufft"
 version = "12.2.0.57"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet') or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/07/8d/f650e6d527f9d22b5ded906c000eaebb037721c06d4ecd906df62f300979/nvidia_cufft-12.2.0.57-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1ed438568ae1088ba2c25789d10205d4104b8b140b7bd942e39a787947a0fb74", size = 218244742, upload-time = "2026-07-16T09:47:08.76Z" },
@@ -790,9 +792,9 @@ name = "nvidia-cusolver"
 version = "12.2.0.11"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
-    { name = "nvidia-cusparse", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
-    { name = "nvidia-nvjitlink", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "nvidia-cublas", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet') or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models')" },
+    { name = "nvidia-cusparse", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet') or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models')" },
+    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet') or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/df/9e6b603f1d64040ce3e076e9bce1b78e2d588d0aabc9783f351cecd861ab/nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:8be097fca28de6be0990ab216ee9b804dd51077e1d1d83acf6c9850650bdc64d", size = 250383075, upload-time = "2026-07-16T09:50:16.355Z" },
@@ -805,7 +807,7 @@ name = "nvidia-cusparse"
 version = "12.7.10.12"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet') or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/35/abbd278fb6d039fcfb5175efa10a21007a11878bec59920d84854b47d766/nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:597eff2cd83e3ab1d1e3a0dce9c9c879d77cf64ec2659bfdb5af6a5d02e7aaa9", size = 169043093, upload-time = "2026-07-16T09:51:37.058Z" },
@@ -848,7 +850,7 @@ name = "nvidia-nvshmem-cu13"
 version = "3.7.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cuda-cccl", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "nvidia-cuda-cccl", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'group-16-randos-translate-comet') or (sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'emscripten' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (sys_platform == 'win32' and extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (extra != 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/81/11/1767ef120299972822a43aceffbc81ac813aad2089d817e36e4e12aa4c9c/nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:0e748308b9e0a8a8d81859353f3e6c98fbe85a85f652a915a2ba60149a0bd124", size = 135174619, upload-time = "2026-07-17T19:24:15.404Z" },
@@ -952,6 +954,11 @@ wheels = [
 name = "protobuf"
 version = "4.25.9"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "sys_platform == 'win32'",
+    "sys_platform == 'emscripten'",
+    "sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
 sdist = { url = "https://files.pythonhosted.org/packages/d9/8e/d08c41a8c004e1d437ef467e7c4f9c3295cd784eba48ed5d1d01f94b1dad/protobuf-4.25.9.tar.gz", hash = "sha256:b0dc7e7c68de8b1ce831dacb12fb407e838edbb8b6cc0dc3a2a6b4cbf6de9cff", size = 381040, upload-time = "2026-03-25T23:09:36.423Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a8/e9/59435bd04bdd46cb38c42a336b22f9843e8e586ff83c35a5423f8b14704e/protobuf-4.25.9-cp310-abi3-win32.whl", hash = "sha256:bde396f568b0b46fc8fbfe9f02facf25b6755b2578a3b8ac61e74b9d69499e03", size = 392879, upload-time = "2026-03-25T23:09:21.32Z" },
@@ -960,6 +967,21 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/54/aa/b2dba856f64c36b2a06c67be1472de98cca07a2322d0f0cbf03279a40e5b/protobuf-4.25.9-cp37-abi3-manylinux2014_aarch64.whl", hash = "sha256:999146ef02e7fa6a692477badd1528bcd7268df211852a3df2d834ba2b480791", size = 294191, upload-time = "2026-03-25T23:09:26.613Z" },
     { url = "https://files.pythonhosted.org/packages/a8/5c/53f18822017b8bda6bd8bb4e02048e911fdc79a3dafdc83ab994fe922a84/protobuf-4.25.9-cp37-abi3-manylinux2014_x86_64.whl", hash = "sha256:438c636de8fb706a0de94a12a268ef1ae8f5ba5ae655a7671fcda5968ba3c9be", size = 295178, upload-time = "2026-03-25T23:09:27.839Z" },
     { url = "https://files.pythonhosted.org/packages/16/28/d5065b212685875d3924bcdb3201cbf467cb4d58a18aa19a8dfd99ea80a9/protobuf-4.25.9-py3-none-any.whl", hash = "sha256:d49b615e7c935194ac161f0965699ac84df6112c378e05ec53da65d2e4cbb6d4", size = 156822, upload-time = "2026-03-25T23:09:34.957Z" },
+]
+
+[[package]]
+name = "protobuf"
+version = "7.36.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/86/73/f66c748df06e7fe24e658eddd600d19c4b40bad836c97ce2d0ad9851fb6b/protobuf-7.36.1.tar.gz", hash = "sha256:d0f6470f0ce2b84e3feaea2d4b816378b37ba4d4aa08a274305373de93e2d524", size = 512499, upload-time = "2026-08-31T22:40:04.667Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f7/6c/3a54a58f2948b0f485df9ecdd06590f15d0a7abf46a89d50c3de709ff4ff/protobuf-7.36.1-cp310-abi3-macosx_10_9_universal2.whl", hash = "sha256:3cf2ee25d006cee57294a1196ea43b37feb78e0dcd1e8af5c1aeddb777655aca", size = 456046, upload-time = "2026-08-31T22:39:56.865Z" },
+    { url = "https://files.pythonhosted.org/packages/6e/08/9f9548793c771095245c0eeaf0c84b76b16a5ef26158043d456f551344a0/protobuf-7.36.1-cp310-abi3-manylinux2014_aarch64.whl", hash = "sha256:43d3d37b1eb24c113b9b7d02008cac44e423f00b611b7781ae998d7623972969", size = 344226, upload-time = "2026-08-31T22:39:58.263Z" },
+    { url = "https://files.pythonhosted.org/packages/fe/51/1bdbd612fa3c51e42ea6f45d05e84dc748ddcd2663e1aa1e89a00a33facd/protobuf-7.36.1-cp310-abi3-manylinux2014_s390x.whl", hash = "sha256:39c518c05586c016d7874ff6079ee115bcec1ea5fbb1d177fbf7867ef4c67e44", size = 357229, upload-time = "2026-08-31T22:39:59.198Z" },
+    { url = "https://files.pythonhosted.org/packages/22/df/c799fe7a05ef16ba853a59db01f3a2c5f7d0676469589ccc4874f76a2a88/protobuf-7.36.1-cp310-abi3-manylinux2014_x86_64.whl", hash = "sha256:97198b77e369a0abd8e262b8f6c7266c55ddb796a3a12c76d7b8881188ed83aa", size = 343228, upload-time = "2026-08-31T22:40:00.179Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/33/d4724ec5d86d496fe4108e220618aa0837ad3423a7af7ccdd9684ccc77c8/protobuf-7.36.1-cp310-abi3-win32.whl", hash = "sha256:0b53ce95272aad50ad25d7ff03373743209822e8ba42ea7fad27d2bee1547d00", size = 443002, upload-time = "2026-08-31T22:40:01.32Z" },
+    { url = "https://files.pythonhosted.org/packages/db/37/155788a0d8daded960375af604202805308169f9b859419ea0aa370946e2/protobuf-7.36.1-cp310-abi3-win_amd64.whl", hash = "sha256:51139351435d9b43d88a55eaa49fb6f737fbb478fb0cbf2cf694d1a04a9d3363", size = 456518, upload-time = "2026-08-31T22:40:02.494Z" },
+    { url = "https://files.pythonhosted.org/packages/39/ca/c47f91d3cab175b01fd8c4f0d80fdf8613be876cc616e66ad281a59c5ddf/protobuf-7.36.1-py3-none-any.whl", hash = "sha256:7d951e46b3f963d6c264c367c437921de9d5aedd9c3f9612b9077736b4e3ad5c", size = 179813, upload-time = "2026-08-31T22:40:03.54Z" },
 ]
 
 [[package]]
@@ -976,7 +998,7 @@ name = "pytest"
 version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models')" },
     { name = "iniconfig" },
     { name = "packaging" },
     { name = "pluggy" },
@@ -1004,7 +1026,7 @@ name = "pytorch-lightning"
 version = "2.6.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "fsspec", extra = ["http"], marker = "extra == 'group-16-randos-translate-comet' or extra != 'group-16-randos-translate-mlx' or extra == 'group-16-randos-translate-models'" },
+    { name = "fsspec", extra = ["http"], marker = "extra == 'group-16-randos-translate-comet' or (extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models') or (extra != 'group-16-randos-translate-mlx' and extra != 'group-16-randos-translate-models')" },
     { name = "lightning-utilities" },
     { name = "packaging" },
     { name = "pyyaml" },
@@ -1047,6 +1069,7 @@ dependencies = [
 
 [package.dev-dependencies]
 comet = [
+    { name = "sentencepiece", version = "0.2.2", source = { registry = "https://pypi.org/simple" } },
     { name = "setuptools" },
     { name = "unbabel-comet" },
 ]
@@ -1058,9 +1081,9 @@ mlx = [
     { name = "mlx-lm" },
 ]
 models = [
-    { name = "protobuf" },
+    { name = "protobuf", version = "7.36.1", source = { registry = "https://pypi.org/simple" } },
     { name = "sacremoses" },
-    { name = "sentencepiece" },
+    { name = "sentencepiece", version = "0.2.3", source = { registry = "https://pypi.org/simple" } },
     { name = "torch" },
     { name = "transformers", version = "4.56.2", source = { registry = "https://pypi.org/simple" } },
 ]
@@ -1073,6 +1096,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 comet = [
+    { name = "sentencepiece", specifier = "==0.2.2" },
     { name = "setuptools", specifier = "==80.9.0" },
     { name = "unbabel-comet", specifier = "==2.2.7" },
 ]
@@ -1082,9 +1106,9 @@ dev = [
 ]
 mlx = [{ name = "mlx-lm", specifier = "==0.32.2" }]
 models = [
-    { name = "protobuf", specifier = "==4.25.9" },
+    { name = "protobuf", specifier = "==7.36.1" },
     { name = "sacremoses", specifier = "==0.2.0" },
-    { name = "sentencepiece", specifier = "==0.2.2" },
+    { name = "sentencepiece", specifier = "==0.2.3" },
     { name = "torch", specifier = "==2.15.0" },
     { name = "transformers", specifier = "==4.56.2" },
 ]
@@ -1257,6 +1281,11 @@ wheels = [
 name = "sentencepiece"
 version = "0.2.2"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "sys_platform == 'win32'",
+    "sys_platform == 'emscripten'",
+    "sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
 sdist = { url = "https://files.pythonhosted.org/packages/cc/33/ea3cb3839607eb175da835244a798f797f478c5ddf0e8ecdf57ea85a4c70/sentencepiece-0.2.2.tar.gz", hash = "sha256:3d2b5e824b5622038dc7b490897efe05ebbbb9e7350fc142f3ecc8789ef9bdf6", size = 8218435, upload-time = "2026-07-12T08:39:34.701Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b9/a3/b3b05095c174d6e80d37d5ddc2f57c2c56237333e7bbd6079cf3243c2a8a/sentencepiece-0.2.2-cp313-cp313-macosx_10_13_universal2.whl", hash = "sha256:77c3ce990b23441e5ecfa5bce181fd6f408b564aeb6d7e1d1e7de9c5612501c8", size = 2188346, upload-time = "2026-07-12T08:38:41.089Z" },
@@ -1273,6 +1302,19 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/3e/1a/4c6b39d03f5ba8439509adbd5a23c9538088a3cb679e7a47b911e8442bc6/sentencepiece-0.2.2-cp313-cp313t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:59d6588712101ccfcae9b03692be3aaae1514c2078666d7b05f15ba3a702e41b", size = 1398595, upload-time = "2026-07-12T08:39:02.86Z" },
     { url = "https://files.pythonhosted.org/packages/0f/bc/9eedddcec1fd57bc70200fa3ebf792d18fa63527a5369581cd416c81f97f/sentencepiece-0.2.2-cp313-cp313t-win_amd64.whl", hash = "sha256:89625fb43765cccaa1443b9adb61f283e5fe4cb1536728205d06bada730caa53", size = 1259346, upload-time = "2026-07-12T08:39:04.559Z" },
     { url = "https://files.pythonhosted.org/packages/41/15/7e74c8533848866ff560b29f7d8719921b76c4ec7149592d6d28e0deee75/sentencepiece-0.2.2-cp313-cp313t-win_arm64.whl", hash = "sha256:4f0603267cd15b92b68c2c0e852a441507614b70dc7773659baa6b8c214a91fd", size = 1196596, upload-time = "2026-07-12T08:39:06.454Z" },
+]
+
+[[package]]
+name = "sentencepiece"
+version = "0.2.3"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/54/83/0664683546ffca8e36653d39d6217c361d931953f40ce28210b56927a9b6/sentencepiece-0.2.3.tar.gz", hash = "sha256:21618ad31f0453a1ebf5ec58defed99758d54af0b670546ecac639ddd8b86fbd", size = 3751846, upload-time = "2026-11-05T05:38:22.108Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4e/86/7ccc32fa2059e6d9217e31fe6d502dcb24a5760013f850292f59b85dc115/sentencepiece-0.2.3-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:80fe42d6ecd3860ee43327de31687f222af8e93f7d66e248d241cf9a0466eb73", size = 1426935, upload-time = "2026-11-05T05:36:31.447Z" },
+    { url = "https://files.pythonhosted.org/packages/bb/31/a06474a3e0dc8366873fd10b7bbf690b9ad9b00603e02e5f14a370c74ed3/sentencepiece-0.2.3-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:dfc31f9f133a2712d396efa94d666c2ad83d5611ce34f11339429c6831253014", size = 1627113, upload-time = "2026-11-05T05:36:36.653Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/7e/78634050dcac5c3a6aedd6c315b83ce6bd466ccebf68f31a57d8d5655900/sentencepiece-0.2.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4d82f2a0f704f5d0cf027bc8cc5ad49e23c11a9cc0b5bd08ca51985917963bf5", size = 1717008, upload-time = "2026-11-05T05:36:40.505Z" },
+    { url = "https://files.pythonhosted.org/packages/a3/39/41b3c56beb8ced46bfb346a638ca588741fcd10b6e1143d9143787e1c66d/sentencepiece-0.2.3-cp313-cp313-win_amd64.whl", hash = "sha256:84e9def430ca8cc848b84adb304ffb77bff151cfc7dc66eb881f0385258f536b", size = 1655543, upload-time = "2026-11-05T05:36:49.566Z" },
+    { url = "https://files.pythonhosted.org/packages/00/18/12f01c575ea8afaa459959b9f71175c2caa9268639defe367db6d66a89bf/sentencepiece-0.2.3-cp313-cp313-win_arm64.whl", hash = "sha256:01e62cf99d3af7950cff04986c7e58dd4cd376fcf2367cd1c5314182d5f4adc5", size = 1860989, upload-time = "2026-11-05T05:36:56.342Z" },
 ]
 
 [[package]]
@@ -1328,9 +1370,10 @@ name = "tokenizers"
 version = "0.22.2"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "sys_platform == 'win32'",
-    "sys_platform == 'emscripten'",
-    "sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "extra != 'group-16-randos-translate-comet' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models'",
+    "sys_platform == 'win32' and extra != 'group-16-randos-translate-mlx' and extra != 'group-16-randos-translate-models'",
+    "sys_platform == 'emscripten' and extra != 'group-16-randos-translate-mlx' and extra != 'group-16-randos-translate-models'",
+    "sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-16-randos-translate-mlx' and extra != 'group-16-randos-translate-models'",
 ]
 dependencies = [
     { name = "huggingface-hub", version = "0.36.2", source = { registry = "https://pypi.org/simple" } },
@@ -1387,7 +1430,7 @@ version = "2.15.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cuda-bindings", marker = "sys_platform == 'linux'" },
-    { name = "cuda-toolkit", extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models')" },
+    { name = "cuda-toolkit", extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra == 'group-16-randos-translate-comet') or (sys_platform == 'linux' and extra != 'group-16-randos-translate-mlx') or (extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-mlx') or (extra == 'group-16-randos-translate-comet' and extra == 'group-16-randos-translate-models') or (extra == 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models')" },
     { name = "filelock" },
     { name = "fsspec" },
     { name = "jinja2" },
@@ -1439,9 +1482,10 @@ name = "transformers"
 version = "4.56.2"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "sys_platform == 'win32'",
-    "sys_platform == 'emscripten'",
-    "sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "extra != 'group-16-randos-translate-comet' and extra != 'group-16-randos-translate-mlx' and extra == 'group-16-randos-translate-models'",
+    "sys_platform == 'win32' and extra != 'group-16-randos-translate-mlx' and extra != 'group-16-randos-translate-models'",
+    "sys_platform == 'emscripten' and extra != 'group-16-randos-translate-mlx' and extra != 'group-16-randos-translate-models'",
+    "sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-16-randos-translate-mlx' and extra != 'group-16-randos-translate-models'",
 ]
 dependencies = [
     { name = "filelock" },
@@ -1541,11 +1585,11 @@ dependencies = [
     { name = "jsonargparse" },
     { name = "numpy" },
     { name = "pandas" },
-    { name = "protobuf" },
+    { name = "protobuf", version = "4.25.9", source = { registry = "https://pypi.org/simple" } },
     { name = "pytorch-lightning" },
     { name = "sacrebleu" },
     { name = "scipy" },
-    { name = "sentencepiece" },
+    { name = "sentencepiece", version = "0.2.2", source = { registry = "https://pypi.org/simple" } },
     { name = "torch" },
     { name = "torchmetrics" },
     { name = "transformers", version = "4.56.2", source = { registry = "https://pypi.org/simple" } },

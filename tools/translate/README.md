@@ -55,19 +55,51 @@ in its own environment instead, `.venv-test`
 this), so it's safe at any time.
 
 Each kind of model has its own dependency group, and one `uv run` uses one
-group (mlx-lm needs transformers 5, the rest stay on 4.x, so `pyproject.toml`
-declares the groups as conflicting):
+group. MLX needs transformers 5; seq2seq/MetricX and COMET require different
+Protobuf/SentencePiece runtimes, so all model groups resolve separately in
+`pyproject.toml`:
 
 | Group | For | Brings |
 | --- | --- | --- |
-| `models` | Opus-MT, M2M100, MADLAD-400; the MetricX scorer | torch, transformers 4 |
+| `models` | Opus-MT, M2M100, MADLAD-400; the MetricX scorer | torch, transformers 4, SentencePiece 0.2.3 / Protobuf 7 |
 | `mlx` | Hy-MT2, TranslateGemma; the tone judge | mlx-lm (transformers 5) |
-| `comet` | the COMET-Kiwi scorer | unbabel-comet (PyTorch Lightning) |
+| `comet` | the COMET-Kiwi scorer | unbabel-comet (PyTorch Lightning), SentencePiece 0.2.2 / Protobuf 4 |
+
+SentencePiece 0.2.3 ships generated schema code requiring Protobuf 7.36.1;
+MetricX must actually convert its tokenizer during dependency qualification.
+COMET 2.2.7 requires Protobuf below 5, so its previously qualified SentencePiece
+0.2.2 stays in the separate `comet` group. A resolver success or model-free
+test run alone does not verify either scorer.
 
 Downloads go to the Hugging Face cache (`~/.cache/huggingface`). Two
 models are gated: accept their terms on Hugging Face, then
 `uv run --group models hf auth login` (TranslateGemma, the Gemma terms;
 COMET-Kiwi, CC-BY-NC-SA, used only to score, never shipped).
+
+## SentencePiece dependency qualification (2026-12-08)
+
+[The controlled report](dependency-check-2026-12-08.json) records exact model
+snapshots, dependency hashes and comparisons. On the first five Spanish source
+strings, Opus-MT, M2M100 and MADLAD matched all 15 stored forward translations.
+Fourteen back-translations matched; MADLAD changed “looking” to “searching” in
+one back-translation (chrF 94.1 → 79.3). The same output occurs with the old
+SentencePiece/Protobuf runtime, so it is not introduced by this update.
+
+MetricX's five scores match exactly between controlled old/new runtimes.
+Both differ from stored scores by 0.02–0.06; the stored-score drift predates
+this change. COMET's five scores match stored values exactly. Stored shootout
+entries, picks and comparison thresholds remain unchanged. The combined Ruff 0.17.6 tooling update changes no model package versions and
+also passes all 101 offline tests. Both scorer runs
+performed actual model inference; offline tests and tokenizer imports alone
+would have missed the incompatible generated schema.
+
+The Protobuf 4 → 7 major update was checked against its
+[migration guide](https://protobuf.dev/support/migration/),
+[7.36.1 release notes](https://github.com/protocolbuffers/protobuf/releases/tag/v36.1)
+and [runtime guarantee](https://protobuf.dev/support/cross-version-runtime-guarantee/).
+Pinned Python 3.13 meets the new minimum; first-party code uses none of the
+removed reflection/formatting APIs. The generated schema now loads with its
+matching runtime, while COMET retains its supported older runtime.
 
 ## What a run does
 

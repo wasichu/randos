@@ -19,11 +19,12 @@ dev = ["pytest==9.2.0", "ruff==0.17.6"]
 models = [
     "torch==2.15.0",
     "transformers==4.56.2",
-    "sentencepiece==0.2.2",
+    "sentencepiece==0.2.3",
     "sacremoses==0.2.0",
-    # MetricX's T5 tokenizer is converted with it; only mlx-lm and COMET
-    # pulled it in, so a fresh env scoring MetricX first failed (2026-10-24).
-    "protobuf==4.25.9",
+    # MetricX converts SentencePiece models to its T5 tokenizer. The
+    # SentencePiece 0.2.3 wheel generates its schema with Protobuf 7.36.1;
+    # pin a matching runtime so a clean scorer environment can load it.
+    "protobuf==7.36.1",
 ]
 # The MLX models (`--group mlx`): Hy-MT2, TranslateGemma, and the tone
 # judges (Mistral Small 3.2, Qwen3 30B-A3B), through mlx-lm on Apple's GPU.
@@ -31,17 +32,21 @@ mlx = ["mlx-lm==0.32.2"]
 # The COMET-Kiwi scorer (`--group comet`): Unbabel's package and its own
 # PyTorch Lightning stack, kept apart from the rest.
 # COMET pins torchmetrics 0.10/0.11, which imports pkg_resources (removed in setuptools 81).
-comet = ["unbabel-comet==2.2.7", "setuptools==80.9.0"]
+# COMET 2.2.7 requires Protobuf <5; SentencePiece 0.2.3's generated
+# schema requires 7.36.1. Keep its previously qualified tokenizer runtime
+# separate from the updated seq2seq/MetricX group.
+comet = ["unbabel-comet==2.2.7", "setuptools==80.9.0", "sentencepiece==0.2.2"]
 
 [tool.uv]
 package = false
 # Remove when COMET supports torchmetrics without pkg_resources.
 constraint-dependencies = ["setuptools<81"]
-# mlx-lm needs transformers 5; the seq2seq models and COMET stay on 4.x, so
-# the groups resolve apart (one group per `uv run`, which is how runs go anyway).
+# MLX needs transformers 5; seq2seq/MetricX and COMET use different
+# Protobuf/SentencePiece runtimes. Resolve each model group separately.
 conflicts = [
     [{ group = "mlx" }, { group = "models" }],
     [{ group = "mlx" }, { group = "comet" }],
+    [{ group = "models" }, { group = "comet" }],
 ]
 
 [tool.pytest.ini_options]

@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-08",
+  "scope": "PR43 model dependency qualification; no catalog picks or thresholds changed",
+  "baseline_commit": "e009ed52b762ea99010f52445f01ccd81c2689d9",
+  "candidate_base_commit": "d62fdd5ae6800106fb41f8522aa00e4decf04894",
+  "candidate_dependency_sha256": {
+    "pyproject.toml": "46af2ca69da122222b1986b4e0b32882b8e5e847ccf6c97f7e6310d259d41937",
+    "uv.lock": "7294f5646cbe97c6ec0678bb328c9ef76d48fb1fb48c50b5c05b64c40565bcd4"
+  },
+  "runtime": {
+    "python": "3.13.16",
+    "torch": "2.15.0",
+    "transformers": "4.56.2",
+    "models_baseline": {
+      "sentencepiece": "0.2.2",
+      "protobuf": "4.25.9"
+    },
+    "models_candidate": {
+      "sentencepiece": "0.2.3",
+      "protobuf": "7.36.1"
+    },
+    "comet_candidate": {
+      "unbabel-comet": "2.2.7",
+      "sentencepiece": "0.2.2",
+      "protobuf": "4.25.9",
+      "setuptools": "80.9.0"
+    }
+  },
+  "model_snapshots": {
+    "Helsinki-NLP--opus-mt-en-es": "5bc4493d463cf000c1f0b50f8d56886a392ed4ab",
+    "Helsinki-NLP--opus-mt-es-en": "c96e2c5399ebfae4fc43d9669556b9afa74bb69d",
+    "facebook--m2m100_418M": "55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636",
+    "google--madlad400-7b-mt": "1ff63ce7ddd571a69d45cad9672c553428419671",
+    "google--metricx-24-hybrid-xl-v2p6-bfloat16": "1aa765b1705d36c85c9fab40e2f7ce1e0ff69705",
+    "Unbabel--wmt22-cometkiwi-da": "1ad785194e391eebc6c53e2d0776cada8f83179a"
+  },
+  "translator_comparisons": {
+    "opus-mt": [
+      {
+        "key": "A conversation lasts %{call} minutes. When time is up, it continues for another %{extension} minutes only if both people choose to, up to %{max} minutes in all. You can leave at any time.",
+        "locale": "es",
+        "translation_matches_stored": true,
+        "back_translation_matches_stored": true
+      },
+      {
+        "key": "A doorway, not a platform",
+        "locale": "es",
+        "translation_matches_stored": true,
+        "back_translation_matches_stored": true
+      },
+      {
+        "key": "About",
+        "locale": "es",
+        "translation_matches_stored": true,
+        "back_translation_matches_stored": true
+      },
+      {
+        "key": "About randos",
+        "locale": "es",
+        "translation_matches_stored": true,
+        "back_translation_matches_stored": true
+      },
+      {
+        "key": "Accept the 18+ acknowledgment before looking for a rando.",
+        "locale": "es",
+        "translation_matches_stored": true,
+        "back_translation_matches_stored": true
+      }
+    ],
+    "m2m100": [
+      {
+        "key": "A conversation lasts %{call} minutes. When time is up, it continues for another %{extension} minutes only if both people choose to, up to %{max} minutes in all. You can leave at any time.",
+        "locale": "es",
+        "translation_matches_stored": true,
+        "back_translation_matches_stored": true
+      },
+      {
+        "key": "A doorway, not a platform",
+        "locale": "es",
+        "translation_matches_stored": true,
+        "back_translation_matches_stored": true
+      },
+      {
+        "key": "About",
+        "locale": "es",
+        "translation_matches_stored": true,
+        "back_translation_matches_stored": true
+      },
+      {
+        "key": "About randos",
+        "locale": "es",
+        "translation_matches_stored": true,
+        "back_translation_matches_stored": true
+      },
+      {
+        "key": "Accept the 18+ acknowledgment before looking for a rando.",
+        "locale": "es",
+        "translation_matches_stored": true,
+        "back_translation_matches_stored": true
+      }
+    ],
+    "madlad-400": [
+      {
+        "key": "A conversation lasts %{call} minutes. When time is up, it continues for another %{extension} minutes only if both people choose to, up to %{max} minutes in all. You can leave at any time.",
+        "locale": "es",
+        "translation_matches_stored": true,
+        "back_translation_matches_stored": true
+      },
+      {
+        "key": "A doorway, not a platform",
+        "locale": "es",
+        "translation_matches_stored": true,
+        "back_translation_matches_stored": true
+      },
+      {
+        "key": "About",
+        "locale": "es",
+        "translation_matches_stored": true,
+        "back_translation_matches_stored": true
+      },
+      {
+        "key": "About randos",
+        "locale": "es",
+        "translation_matches_stored": true,
+        "back_translation_matches_stored": true
+      },
+      {
+        "key": "Accept the 18+ acknowledgment before looking for a rando.",
+        "locale": "es",
+        "translation_matches_stored": true,
+        "back_translation_matches_stored": false,
+        "stored_back_translation": "Accept the 18+ acknowledgement before looking for a rando.",
+        "candidate_back_translation": "Accept the 18+ acknowledgement before searching for a rando.",
+        "stored_chrf": 94.1,
+        "candidate_chrf": 79.3,
+        "controlled_old_runtime_matches_candidate": true
+      }
+    ]
+  },
+  "scorer_comparisons": [
+    {
+      "key": "A conversation lasts %{call} minutes. When time is up, it continues for another %{extension} minutes only if both people choose to, up to %{max} minutes in all. You can leave at any time.",
+      "locale": "es",
+      "metricx_stored": 5.09,
+      "metricx_controlled_old": 5.06,
+      "metricx_candidate": 5.06,
+      "comet_stored": 0.7958,
+      "comet_candidate": 0.7958
+    },
+    {
+      "key": "A doorway, not a platform",
+      "locale": "es",
+      "metricx_stored": 2.86,
+      "metricx_controlled_old": 2.89,
+      "metricx_candidate": 2.89,
+      "comet_stored": 0.8555,
+      "comet_candidate": 0.8555
+    },
+    {
+      "key": "About",
+      "locale": "es",
+      "metricx_stored": 2.06,
+      "metricx_controlled_old": 2.08,
+      "metricx_candidate": 2.08,
+      "comet_stored": 0.8418,
+      "comet_candidate": 0.8418
+    },
+    {
+      "key": "About randos",
+      "locale": "es",
+      "metricx_stored": 5.28,
+      "metricx_controlled_old": 5.31,
+      "metricx_candidate": 5.31,
+      "comet_stored": 0.6112,
+      "comet_candidate": 0.6112
+    },
+    {
+      "key": "Accept the 18+ acknowledgment before looking for a rando.",
+      "locale": "es",
+      "metricx_stored": 9.5,
+      "metricx_controlled_old": 9.56,
+      "metricx_candidate": 9.56,
+      "comet_stored": 0.5868,
+      "comet_candidate": 0.5868
+    }
+  ],
+  "combined_tooling": {
+    "pr41_head": "c395efb14baa912e3ee2912c7edf697ff5390354",
+    "ruff": "0.17.6",
+    "model_package_versions_unchanged": true,
+    "offline_tests": 101,
+    "dependency_sha256": {
+      "pyproject.toml": "1558bee37107c5e205580ddd20faedaddaf7a654b3644004cf408a74dfb845ed",
+      "uv.lock": "1097ab6610c3d0a97ba8d232925885e9c36e93a60334c8cdd56e432dba45ed4a"
+    }
+  }
+}
