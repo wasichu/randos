@@ -1,5 +1,9 @@
 # randos — current architecture and roadmap
 
+Verified README clarity on 2026-12-08: state support for 20 languages and link
+the language guide; separate browser masking guidance, a shortcut reference
+table and remembered choices. Documentation only; runtime behavior is unchanged.
+
 Verified v0.11.4 maintenance-source qualification on 2026-12-08. The web adds
 **H** for hearing choices through the existing opt-in shortcut handler, with
 input-focus protection and laptop/mobile/RTL help coverage. Combined native

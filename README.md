@@ -51,14 +51,16 @@ both go back to the form afterwards, never to a stranger.
   <img alt="Inviting someone on the website: a one-time link to copy and send, with how long it keeps working and a way to cancel it" src="docs/assets/web-invite-light.png">
 </picture>
 
-That's all there is. Nothing about the call is kept. The site speaks
-all 20 languages, with a switcher in the navigation. Its translations are
-machine-made, so
+That's all there is. Nothing about the call is kept.
+
+The site supports 20 languages for practice and its interface. See the
+[language guide](docs/languages.md) for the list, why they were chosen and how
+to add one. Change the interface language in the navigation.
+
+Translations are machine-made, so
 [/translations](https://randos.slowinput.org/translations) lists every
 string next to the English: "Suggest a fix" opens a GitHub issue with
 everything filled in but your fix, and a pull request follows on its own.
-Why these 20 languages, and how to add one:
-[docs/languages.md](docs/languages.md).
 
 [randos.slowinput.org/status](https://randos.slowinput.org/status) shows
 whether calls can connect right now and how many there have been today:
@@ -69,27 +71,51 @@ calls, not people.
 Open [randos.slowinput.org](https://randos.slowinput.org) and allow the
 microphone when asked. Tested in Chrome and Safari, on desktop and mobile.
 
-Before a call, expand **Voice masking** in the setup card. It offers a changed tone, with or without a gentle
-pitch change. Choose Fuller or Brighter and use **Hear myself** with headphones
-to try it locally. Preview stays on as you change styles; choosing Off lets you
-hear your original voice. Nothing is recorded or uploaded. Masking starts off in each
-new session; it changes how you sound, but people may still recognize you.
+### Voice masking
 
-Press **?** or click **Keyboard shortcuts** below the homepage form to show
-the shortcut bar and activate
-**F** Find, **I** Invite, **P** microphone preview, and **M** mute during a call.
-**C** opens/closes “I will speak in” and **H** opens/closes “I want to hear.” **X** stops looking while you’re queued. **A** toggles the acknowledgment checkbox and **B** opens/closes Voice masking.
-During a call, **E** ends it and **N** moves on to the next rando (except invitation calls).
-**P** opens the voice panel if needed; with it open, **S** cycles Style and **T**
-cycles Tone. **O** opens About, **R** Server Status, and **L** the interface-language
-menu (arrows move, Enter applies, Esc closes the menu first). Letters work in either case. **?** or **Esc** hides the bar and disables shortcuts. **Server Status**
-shows connection health and call counts. Once you open shortcuts, this browser
-remembers to show them when you return or change language. Esc hides them for
-the current visit.
+Expand **Voice masking** before a call to change your tone, with or without
+a gentle pitch change. Choose Fuller or Brighter, then use **Hear myself**
+with headphones to preview it locally. Preview stays on while you change
+styles; choosing Off lets you hear your original voice.
 
-Speaking/hearing choices carry across tabs and return visits during the browser
-session. They do not restore microphone preview, masking, or the 18+ checkbox
-on a fresh visit.
+Nothing is recorded or uploaded. Masking starts off in each new session.
+It changes how you sound, but people may still recognize you.
+
+### Keyboard shortcuts
+
+Press **?** or click **Keyboard shortcuts** below the form to show the
+shortcut bar and enable the keys. Press **?** or **Esc** to hide it and
+disable them. Letters work in either case.
+
+| Key | Action |
+| --- | --- |
+| **C** | Open or close “I will speak in” |
+| **H** | Open or close “I want to hear” |
+| **A** | Toggle the 18+ acknowledgment |
+| **F** | Find a rando |
+| **I** | Invite someone |
+| **X** | Stop looking while queued |
+| **B** | Open or close Voice masking |
+| **P** | Start or stop microphone preview; opens the voice panel if needed |
+| **S** | Cycle Style while the voice panel is open |
+| **T** | Cycle Tone while the voice panel is open |
+| **M** | Mute or unmute during a call |
+| **E** | End the call |
+| **N** | Move to the next rando, except in invitation calls |
+| **O** | Open About |
+| **R** | Open Server Status |
+| **L** | Open the interface-language menu |
+
+In the language menu, use the arrow keys to move and Enter to apply.
+**Esc** closes the menu before hiding shortcuts.
+
+### What the browser remembers
+
+- Speaking and hearing choices carry across tabs and return visits during
+  the browser session.
+- Once you open shortcuts, the browser remembers to show them when you return
+  or change interface language. **Esc** hides them for the current visit.
+- Microphone preview, masking and the 18+ checkbox reset on a fresh visit.
 
 ## In your terminal
 
