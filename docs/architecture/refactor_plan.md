@@ -1,5 +1,9 @@
 # randos — current architecture and roadmap
 
+Verified the terminal README guidance on 2026-12-10 against the terminal
+client guide. Installation, call shortcuts, voice masking and local settings
+each have their own section.
+
 Verified README clarity on 2026-12-08: state support for 20 languages and link
 the language guide; separate browser masking guidance, a shortcut reference
 table and remembered choices. Documentation only; runtime behavior is unchanged.

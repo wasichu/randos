@@ -119,29 +119,38 @@ In the language menu, use the arrow keys to move and Enter to apply.
 
 ## In your terminal
 
-The same calls, from a terminal (macOS on Apple Silicon, or Linux x86_64
-with glibc 2.39 or newer, e.g. Ubuntu 24.04). Terminal users and browser
-users can be matched with each other.
+Talk to people using randos in their browser or terminal.
+
+### Install and run
+
+- **macOS:** Apple Silicon.
+- **Linux:** x86-64 with glibc 2.39 or newer, such as Ubuntu 24.04.
 
 ```bash
 brew install wasichu/randos/randos
 randos
 ```
 
-In the terminal, press **b** before finding someone to open Voice masking.
-Choose a style with **1/2/3**, change tone with **left/right**, and press **p**
-to hear yourself or stop. Preview stays on while you change style or tone;
-Off lets you hear your original voice. **Esc** closes the preview. **Voice masking on**
-and the selected style/tone stay visible in the main screen’s header when enabled,
-including during calls. Use **−/+** in the panel to adjust **Preview volume**;
-it changes local listening only. Choices last for this
-session and apply to your next call. Press **l** to choose the interface
-language from a list; arrows move, Enter applies, Esc cancels. See the [voice panel](docs/assets/tui-voice.png).
+On Linux without Homebrew, download the Linux archive from the
+[latest release](https://github.com/wasichu/randos/releases/latest), unpack it,
+and run `bin/randos`. It needs ALSA, OpenSSL 3 and the system C++ standard
+library (`libstdc++6` on Ubuntu).
 
-On Linux without Homebrew, download the archive from the
-[latest release](https://github.com/wasichu/randos/releases/latest), unpack
-it anywhere, and run `bin/randos` (it needs ALSA, OpenSSL 3 and the system C++
-standard library—`libstdc++6` on Ubuntu—which most desktop distributions have).
+### Calls and shortcuts
+
+Use the arrow keys to move through the speaking and hearing choices, Space to
+check a language, and Enter to find a rando. The bottom of the screen shows
+the available keys. Press **?** for help, **↑/↓** to scroll, and **Esc** to close it.
+
+| Key | Action |
+| --- | --- |
+| **m** | Mute or unmute |
+| **n** | Move to the next rando |
+| **e** | End the call |
+| **v** | Create an invitation link. **y** copies it and **c** withdraws it |
+| **j** | Join an invitation. You can also paste the link on the start screen |
+| **s** | Show [Server Status](https://randos.slowinput.org/status). Press **i** there for details |
+| **q** | Quit |
 
 <table>
   <tr>
@@ -153,29 +162,33 @@ standard library—`libstdc++6` on Ubuntu—which most desktop distributions hav
   </tr>
 </table>
 
-- The essential keys for each screen are listed along the bottom; press **?**
-  for all shortcuts available on that screen (**Esc** closes help, **↑/↓** scroll).
-  Use arrows to move through languages and space to check speaking or hearing choices
-  and Enter to find a rando. During a call, `m` to mute, `n` for the next rando, `e` to end the call, `q` to
-  quit.
-- `v` invites someone you know: it shows a one-time link to send them
-  (`y` copies it, `c` withdraws it). `j` joins through a link you were
-  sent: paste it and press Enter (pasting on the start screen opens the
-  prompt too). Browser and terminal users can invite each other.
-- `t` shows a mic level meter (silent: nothing is played back); `t` again
-  hides it and closes the mic. `i` and `o` choose the mic
-  and speaker. `s` shows the server's status, as on
-  [/status](https://randos.slowinput.org/status); `i` there says what's
-  counted and what isn't.
-- Your languages, the 18+ confirmation, and your mic and speaker are
-  remembered on your computer: `randos --settings` shows where,
-  `--edit-settings` opens them in your editor, `--reset-settings` forgets
-  them.
-- Echo is cancelled, so speakers work, but headphones sound best.
-- On macOS, the first call asks for microphone access for your terminal app.
-- `randos --check` tells you whether the audio part works.
-- Logs go to `~/Library/Caches/randos/tui.log` (macOS) or
-  `~/.cache/randos/tui.log` (Linux). They never contain audio.
+### Voice masking
+
+Press **b** before a call to open Voice masking. Choose a style with
+**1**, **2** or **3**, and use **←/→** to change the tone.
+
+Press **p** to start or stop local preview. You can change styles while
+listening. Choose **Off** to hear your original voice. **−/+** adjusts the
+preview volume, and **Esc** closes the preview.
+
+Your choice lasts for the session and applies to your next call. When masking
+is on, the header shows the selected style and tone, including during the call.
+See the [voice panel](docs/assets/tui-voice.png).
+
+### Audio and settings
+
+- On macOS, the first call prompts for microphone access for your terminal app.
+  Echo cancellation lets you use speakers, though headphones sound best.
+- On the start screen, press **t** to open or close the silent mic meter.
+  Press **i** to choose a mic or **o** to choose a speaker.
+- Press **l** to choose the interface language. Use the arrow keys to move,
+  Enter to apply, or Esc to cancel.
+- The client saves your languages, 18+ confirmation, mic and speaker locally.
+  Use `randos --settings` to find the settings file, `randos --edit-settings`
+  to open it, or `randos --reset-settings` to clear it.
+- Run `randos --check` to test the audio helper. Logs are in
+  `~/Library/Caches/randos/tui.log` on macOS or `~/.cache/randos/tui.log` on
+  Linux. They never contain audio.
 
 ## Privacy
 
