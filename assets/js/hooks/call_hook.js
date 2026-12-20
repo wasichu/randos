@@ -44,9 +44,10 @@ export const WebRTCAudio = {
     const choice = getChoice()
     const masking = selectedMasking(choice)
     if (masking) {
-      this.el.querySelector("[data-masking-off]").hidden = true
-      this.el.querySelector("[data-masking-on]").hidden = false
       this.el.querySelector("[data-masking-choice]").textContent = choice.summary
+      this.el.querySelector("[data-masking-on]").hidden = false
+    } else {
+      this.el.querySelector("[data-masking-off]").hidden = false
     }
 
     this.cleanupBag.addEventListener(window, "pagehide", () => this.cleanup({notify: true}))

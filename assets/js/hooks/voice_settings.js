@@ -7,6 +7,7 @@ export const VoiceChoice = {
   mounted() {
     const {summary} = getChoice()
     if (summary) this.el.textContent = summary
+    this.el.hidden = false
   },
 }
 

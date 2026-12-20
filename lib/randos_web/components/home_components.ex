@@ -574,6 +574,7 @@ defmodule RandosWeb.HomeComponents do
               id="looking-masking"
               phx-hook="VoiceChoice"
               phx-update="ignore"
+              hidden
               class="font-medium leading-7 text-stone-950"
             >
               {gettext("Off")}
@@ -813,7 +814,7 @@ defmodule RandosWeb.HomeComponents do
         data-voice-masking
         class="order-3 col-span-full -mt-2 px-3 pb-3 text-xs leading-5 text-stone-500 [overflow-wrap:anywhere] sm:px-7"
       >
-        <span data-masking-off>{gettext("Voice masking")} · {gettext("Off")}</span>
+        <span data-masking-off hidden>{gettext("Voice masking")} · {gettext("Off")}</span>
         <span data-masking-on hidden class="font-medium text-teal-700">
           {gettext("Voice masking on")} · <span data-masking-choice></span>
         </span>

@@ -1,5 +1,11 @@
 # randos — current architecture and roadmap
 
+Release [v0.11.5](../releases/v0.11.5.md) combines masking status with the
+dependency updates from #47 and #48. Review kept the existing media and
+signaling boundaries and reused both clients' local choices. The browser
+waits for its local hook before displaying Off so stale tabs cannot report
+an unconfirmed setting. Catalog extraction found no new messages.
+
 Verified local masking status on 2026-12-20. Search shows the current
 choice and calls show the frozen profile, including Off. The browser reuses
 the start page's localized summary. The TUI uses its existing media state.
