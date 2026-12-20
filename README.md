@@ -78,6 +78,10 @@ a gentle pitch change. Choose Fuller or Brighter, then use **Hear myself**
 with headphones to preview it locally. Preview stays on while you change
 styles; choosing Off lets you hear your original voice.
 
+While you’re looking for a rando, **Voice masking** shows **Off** or your
+chosen style and tone. During the call, look below the connection status
+to see which settings apply to your voice.
+
 Nothing is recorded or uploaded. Masking starts off in each new session.
 It changes how you sound, but people may still recognize you.
 
@@ -171,8 +175,8 @@ Press **p** to start or stop local preview. You can change styles while
 listening. Choose **Off** to hear your original voice. **−/+** adjusts the
 preview volume, and **Esc** closes the preview.
 
-Your choice lasts for the session and applies to your next call. When masking
-is on, the header shows the selected style and tone, including during the call.
+Your choice lasts for the session and applies to your next call. While you’re
+looking or in an audio call, the header shows **Off** or your style and tone.
 See the [voice panel](docs/assets/tui-voice.png).
 
 ### Audio and settings

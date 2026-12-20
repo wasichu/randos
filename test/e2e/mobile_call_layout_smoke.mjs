@@ -41,13 +41,16 @@ try {
               }
               return [{id,box:box.toJSON(),text}];
             });
+            const masking=document.querySelector('[data-voice-masking]').getBoundingClientRect();
             return {overflow:document.documentElement.scrollWidth>innerWidth, controls,
+              maskingFits:masking.height>0 && Math.abs(masking.width-document.querySelector('#conversation-card').clientWidth)<1,
               voicesAligned:document.querySelector('#local-waveform').getBoundingClientRect().top===document.querySelector('#remote-waveform').getBoundingClientRect().top};
           })()`)
           assert.deepEqual(layout.controls.map(control => control.id),
             ["mute-button", "next-rando-button", "end-call-button"], "all call controls must be present")
           const faults = []
           if (layout.overflow) faults.push("page overflow")
+          if (!layout.maskingFits) faults.push("masking status must span the card")
           if (!layout.voicesAligned) faults.push("voices not aligned")
           for (const {id, box, text} of layout.controls) {
             if (box.width < 44 || box.height < 44 || box.left < 0 || box.right > width || box.bottom > 820) faults.push(`${id}: control outside viewport or too small`)

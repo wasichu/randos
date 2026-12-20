@@ -55,7 +55,15 @@ defmodule Tui.AppTest do
     end
 
     off = %{selected | call: %{masking: nil, connection: :connected, phase: :active, stats: nil}}
-    refute render_text(model("in_call"), %{media_state: off}) =~ "Voice masking on"
+
+    for status <- ["looking", "connecting", "in_call", "extension_pending"] do
+      audio = Model.set_audio(model(status), true)
+      media = if status == "looking", do: MediaState.new(true), else: off
+      text = render_text(audio, %{media_state: media})
+      assert hd(String.split(text, "\n")) =~ "Voice masking · Off"
+      refute text =~ "Style:"
+    end
+
     frozen = %{off | voice_family: "off", call: %{off.call | masking: "lower_resonance"}}
 
     text = render_text(model("in_call"), %{media_state: frozen})

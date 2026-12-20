@@ -237,6 +237,7 @@
   padding: 1rem 1.5rem;
 }
 #conversation-card[data-ui-state="connecting"] [data-call-status] p { justify-content: center; }
+#conversation-card[data-ui-state="connecting"] [data-voice-masking] { text-align: center; }
 #conversation-card[data-ui-state="connecting"] [data-call-mute] {
   grid-column: 1;
   border: 0;

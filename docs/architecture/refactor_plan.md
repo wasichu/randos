@@ -1,5 +1,11 @@
 # randos — current architecture and roadmap
 
+Verified local masking status on 2026-12-20. Search shows the current
+choice and calls show the frozen profile, including Off. The browser reuses
+the start page's localized summary. The TUI uses its existing media state.
+No changes to capture, signaling, build steps or operator settings were
+needed, so the development and self-hosting guides still apply.
+
 Verified both Mix projects with `mix hex.audit` on 2026-12-20. The server
 uses LiveView 1.2.18, and both locks use Mint 1.12.1 and HPAX 1.1.1.
 

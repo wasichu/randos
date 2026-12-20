@@ -568,6 +568,17 @@ defmodule RandosWeb.HomeComponents do
               {hearing_summary(@preferences["hearing_languages"], @language_name)}
             </dd>
           </div>
+          <div class="grid gap-x-6 gap-y-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:items-baseline">
+            <dt class="text-sm text-stone-600">{gettext("Voice masking")}</dt>
+            <dd
+              id="looking-masking"
+              phx-hook="VoiceChoice"
+              phx-update="ignore"
+              class="font-medium leading-7 text-stone-950"
+            >
+              {gettext("Off")}
+            </dd>
+          </div>
         </dl>
       </div>
       <div class="grid gap-3">
@@ -795,9 +806,18 @@ defmodule RandosWeb.HomeComponents do
               {gettext("waiting for remote audio")}
             </span>
           </p>
-          <p data-voice-masking hidden class="text-teal-700">{gettext("Voice masking on")}</p>
         </div>
       </div>
+
+      <p
+        data-voice-masking
+        class="order-3 col-span-full -mt-2 px-3 pb-3 text-xs leading-5 text-stone-500 [overflow-wrap:anywhere] sm:px-7"
+      >
+        <span data-masking-off>{gettext("Voice masking")} · {gettext("Off")}</span>
+        <span data-masking-on hidden class="font-medium text-teal-700">
+          {gettext("Voice masking on")} · <span data-masking-choice></span>
+        </span>
+      </p>
 
       <div
         data-call-mute

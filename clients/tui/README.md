@@ -66,7 +66,9 @@ If the idle mic test works but a call is silent, use the opt-in numeric
 They distinguish raw capture, echo cancellation and transmitted input; they
 never record audio or send diagnostics to the server. The main header shows
 **Voice masking on** whenever a profile is selected, with its style and tone
-beneath it, using the frozen profile while in a call. `b` opens the masking
+beneath it, using the frozen profile while in a call. With masking off, the
+header shows **Voice masking · Off** during search and audio calls.
+`b` opens the masking
 panel, starting with the recognition limitation; `p` explicitly starts/stops
 local listening through the selected speaker. Its live meter and peak stay
 visible only in the panel while it is open. `-/+` adjusts **Preview volume**

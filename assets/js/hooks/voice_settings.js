@@ -3,6 +3,13 @@ import {captureLocalAudio, stopStream} from '../randos/media'
 import {createPreviewStream} from '../randos/voice/preview'
 import {getChoice, setChoice, selectedMasking, ownAudition} from '../randos/voice/masking_choices'
 
+export const VoiceChoice = {
+  mounted() {
+    const {summary} = getChoice()
+    if (summary) this.el.textContent = summary
+  },
+}
+
 export const VoiceSettings = {
   mounted() {
     this.labels = JSON.parse(this.el.dataset.labels)
@@ -15,14 +22,15 @@ export const VoiceSettings = {
     this.abort = null; this.destroyedFlag = false; this.generation = 0
     const choice = getChoice(); this.family.value = choice.family; this.tone.value = choice.tone
     this.sync = () => {
-      setChoice(this.family.value, this.tone.value)
       this.button.disabled = false
       this.tone.disabled = this.family.value === 'off'
       this.el.querySelector('#voice-tone-choice').hidden = this.family.value === 'off'
       this.form.classList.toggle('sm:grid-cols-2', this.family.value !== 'off')
       const style = this.family.selectedOptions[0].textContent
-      this.el.querySelector('#voice-choice-label').textContent = this.family.value === 'off' ? style :
+      const summary = this.family.value === 'off' ? style :
         label(this.labels, 'choice', '%{style} + %{tone}', {style, tone: this.tone.selectedOptions[0].textContent})
+      setChoice(this.family.value, this.tone.value, summary)
+      this.el.querySelector('#voice-choice-label').textContent = summary
       if (this.open && this.raw) void this.rebuild(this.token)
     }
     this.family.addEventListener('change', this.sync); this.tone.addEventListener('change', this.sync)

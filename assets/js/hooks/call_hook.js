@@ -5,7 +5,7 @@ import {logEvent, logWarning} from "../randos/logging"
 import {AudioLevelVisualizer} from "../randos/audio_visualizer"
 import {iceServersFrom, iceTransportPolicyFrom} from "../randos/ice_servers"
 import {WebRTCClient, WebRTCClientState} from "../randos/webrtc_client"
-import {selectedMasking} from "../randos/voice/masking_choices"
+import {getChoice, selectedMasking} from "../randos/voice/masking_choices"
 
 // Distinguish "the mic was refused or missing" from network/peer failures so
 // the server and the peer see a meaningful reason.
@@ -41,8 +41,13 @@ export const WebRTCAudio = {
     this.localVisualizer = null
     this.remoteVisualizer = null
     this.muted = false
-    const maskingLabel = this.el.querySelector('[data-voice-masking]')
-    if (maskingLabel) maskingLabel.hidden = !selectedMasking()
+    const choice = getChoice()
+    const masking = selectedMasking(choice)
+    if (masking) {
+      this.el.querySelector("[data-masking-off]").hidden = true
+      this.el.querySelector("[data-masking-on]").hidden = false
+      this.el.querySelector("[data-masking-choice]").textContent = choice.summary
+    }
 
     this.cleanupBag.addEventListener(window, "pagehide", () => this.cleanup({notify: true}))
     this.cleanupBag.addEventListener(this.muteButton, "click", () => this.toggleMute())
@@ -56,7 +61,7 @@ export const WebRTCAudio = {
     }
 
     this.peer = new WebRTCClient({
-      masking: selectedMasking(),
+      masking,
       onAudioFailure: () => {
         if (!this.cleaned) this.pushEvent("end_call", {reason: "audio_failed"})
       },

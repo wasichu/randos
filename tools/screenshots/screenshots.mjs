@@ -87,6 +87,12 @@ try {
   await a.waitFor(`!!document.querySelector("#conversation-form")`, "the form again")
 
   await a.send("Emulation.setEmulatedMedia", {features: [{name: "prefers-reduced-motion", value: "no-preference"}]})
+  // Show the same masking choice through search, connection and the call.
+  await a.eval(`{
+    const family = document.querySelector("#voice-family")
+    family.value = "tone_pitch"
+    family.dispatchEvent(new Event("change", {bubbles: true}))
+  }`)
   // Multiple alternatives exercise wrapping in both language rows.
   await a.findRando(["en", "de", "ja"], ["es", "fr", "de"])
   await a.waitFor(`document.querySelector('#search-activity')?.dataset.searchRunning === 'true'`, "search animation running")

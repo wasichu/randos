@@ -27,7 +27,7 @@ try {
             const faults=[];
             if(document.documentElement.scrollWidth>innerWidth) faults.push('page overflow');
             const nodes=[...document.querySelectorAll('#looking-panel h2, #looking-panel dt, #looking-panel dd, #cancel-search-button')];
-            if(nodes.length!==6) faults.push('missing search heading, directions or cancel button');
+            if(nodes.length!==8) faults.push('missing search heading, directions, masking or cancel button');
             for(const node of nodes) {
               const box=node.getBoundingClientRect();
               if(box.left<0 || box.right>innerWidth) faults.push('element outside viewport');

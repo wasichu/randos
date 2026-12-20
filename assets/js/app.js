@@ -29,7 +29,7 @@ import {CallCountdown} from "./hooks/countdown_hook"
 import {ConversationPreferences} from "./hooks/conversation_preferences"
 import {HomeShortcuts} from "./hooks/home_shortcuts"
 import {SearchActivity} from "./hooks/search_activity"
-import {VoiceSettings} from "./hooks/voice_settings"
+import {VoiceChoice, VoiceSettings} from "./hooks/voice_settings"
 import {CopyLink, JoinLink} from "./hooks/invitation_hooks"
 import {resumeTicket, setResumeTicket} from "./randos/resume"
 
@@ -39,6 +39,7 @@ const Hooks = {
   ConversationPreferences,
   HomeShortcuts,
   SearchActivity,
+  VoiceChoice,
   VoiceSettings,
   CallCountdown,
   CopyLink,

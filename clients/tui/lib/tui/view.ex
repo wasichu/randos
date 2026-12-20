@@ -626,9 +626,16 @@ defmodule Tui.View do
         else: gettext("connecting to %{server}…", server: server)
 
     title =
-      if masking_enabled?(state),
-        do: " randos · #{gettext("Voice masking on")} ",
-        else: " randos "
+      cond do
+        masking_enabled?(state) ->
+          " randos · #{gettext("Voice masking on")} "
+
+        model.audio? and model.status in [:looking | @call_statuses] ->
+          " randos · #{gettext("Voice masking")} · #{gettext("Off")} "
+
+        true ->
+          " randos "
+      end
 
     summary = masking_summary(state)
     text = Enum.join(Enum.reject(["#{audio}  #{connection}", summary], &is_nil/1), "\n")
