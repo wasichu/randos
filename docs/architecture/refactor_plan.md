@@ -1,5 +1,8 @@
 # randos — current architecture and roadmap
 
+Verified both Mix projects with `mix hex.audit` on 2026-12-20. The server
+uses LiveView 1.2.18, and both locks use Mint 1.12.1 and HPAX 1.1.1.
+
 Verified on 2026-12-20 that the media helper passes cargo-deny with
 `ecdsa` 0.17.1. The previous lock pinned the yanked 0.17.0 release
 flagged by RUSTSEC-2026-0675.
