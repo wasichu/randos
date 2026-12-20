@@ -1,5 +1,9 @@
 # randos — current architecture and roadmap
 
+Verified on 2026-12-20 that the media helper passes cargo-deny with
+`ecdsa` 0.17.1. The previous lock pinned the yanked 0.17.0 release
+flagged by RUSTSEC-2026-0675.
+
 Verified the terminal README guidance on 2026-12-10 against the terminal
 client guide. Installation, call shortcuts, voice masking and local settings
 each have their own section.
