@@ -5,7 +5,7 @@ description = "The voice-anonymization benchmark for randos: can a speaker-recog
 requires-python = "==3.13.*"
 # The metrics and data handling (EER, WER, LibriSpeech's layout): small, no models.
 dependencies = [
-    "numpy==2.5.5",
+    "numpy==2.6.0",
     "jiwer==4.0.0",
     "soundfile==0.14.0",
 ]
@@ -16,10 +16,10 @@ dev = ["pytest==9.2.0"]
 # SpeechBrain for speaker identity, Whisper through transformers for
 # intelligibility, on the CPU or Apple's GPU (MPS).
 models = [
-    "torch==2.15.0",
+    "torch==2.16.0",
     "torchaudio==2.11.1",
     "speechbrain==1.1.2",
-    "transformers==5.24.1",
+    "transformers==5.27.1",
 ]
 
 [tool.uv]
