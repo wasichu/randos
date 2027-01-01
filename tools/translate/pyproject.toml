@@ -17,7 +17,7 @@ dev = ["pytest==9.2.0", "ruff==0.17.6"]
 # Running models (`uv sync --group models`): Opus-MT, M2M100, MADLAD-400 and
 # the MetricX-24 scorer, through transformers on Apple's GPU (MPS).
 models = [
-    "torch==2.15.0",
+    "torch==2.16.0",
     "transformers==4.56.2",
     "sentencepiece==0.2.3",
     "sacremoses==0.2.0",
@@ -35,7 +35,7 @@ mlx = ["mlx-lm==0.32.2"]
 # COMET 2.2.7 requires Protobuf <5; SentencePiece 0.2.3's generated
 # schema requires 7.36.1. Keep its previously qualified tokenizer runtime
 # separate from the updated seq2seq/MetricX group.
-comet = ["unbabel-comet==2.2.7", "setuptools==80.9.0", "sentencepiece==0.2.2"]
+comet = ["unbabel-comet==2.2.7", "setuptools==80.9.0", "sentencepiece==0.2.3"]
 
 [tool.uv]
 package = false
